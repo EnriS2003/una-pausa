@@ -4,6 +4,251 @@
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
+.section-intro {
+  max-width: 620px;
+  margin-top: 14px;
+  color: #526052;
+}
+
+.home-articles {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Article illustrations: a floating leaf, and the two edges of a day. */
+.hero-title-line {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-entrance .hero-copy > .eyebrow,
+  .hero-entrance .hero-title-line,
+  .hero-entrance h1 > em,
+  .hero-entrance .intro,
+  .hero-entrance .button,
+  .hero-entrance .hero-note,
+  .hero-entrance > .artwork {
+    animation: hero-arrive 1s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .hero-entrance .hero-title-line { animation-delay: .1s; }
+  .hero-entrance h1 > em { display: block; animation-delay: .24s; }
+  .hero-entrance .intro { animation-delay: .38s; }
+  .hero-entrance .button { animation-delay: .48s; }
+  .hero-entrance .hero-note { animation-delay: .56s; }
+  .hero-entrance > .artwork { animation-delay: .32s; }
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.artwork:not(.small) > .sun {
+  background: #ffe59a;
+  box-shadow: 0 0 45px 10px #ffe6a170, 0 0 90px 20px #fff0bd55;
+}
+
+.artwork-presence {
+  background: linear-gradient(165deg, #e5e9db 0%, #cbd9c8 48%, #9db9a5 100%);
+}
+.presence-glow {
+  position: absolute;
+  width: 65%;
+  height: 85%;
+  top: -45%;
+  left: -10%;
+  border-radius: 50%;
+  background: #f7eed1;
+  box-shadow: 0 0 70px 30px #f7eed180;
+}
+.water-ring {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  border: 1px solid #f7f5ed99;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+.water-ring-outer { width: 85%; height: 45%; }
+.water-ring-middle { width: 62%; height: 31%; border-color: #527b6555; }
+.water-ring-inner { width: 38%; height: 17%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .artwork > .sun {
+    animation: sunlight-breathe 7s ease-in-out infinite;
+  }
+
+  .artwork > .ripple {
+    animation: landscape-ripple 6s ease-in-out infinite;
+  }
+
+  .artwork > .r2 { animation-delay: -3s; }
+  .artwork > .r3 { animation-delay: -6s; }
+
+  .day-sun, .day-dawn {
+    animation: sunlight-breathe 8s ease-in-out infinite;
+  }
+
+  .day-moon {
+    animation: moon-drift 9s ease-in-out infinite;
+  }
+
+  .day-star {
+    animation: starlight 5s ease-in-out infinite;
+  }
+
+  .star-two { animation-delay: -3s; }
+  .star-three { animation-delay: -5s; }
+
+  .presence-leaf {
+    animation: leaf-drift 6s ease-in-out infinite;
+  }
+
+  .water-ring {
+    animation: water-spread 7s ease-in-out infinite;
+  }
+
+  .water-ring-middle { animation-delay: -4s; }
+  .water-ring-inner { animation-delay: -8s; }
+
+  .article-card .artwork * {
+    animation-play-state: paused;
+  }
+
+  .article-card:hover .artwork *,
+  .article-card:focus-visible .artwork * {
+    animation-play-state: running;
+  }
+}
+
+@keyframes sunlight-breathe {
+  0%, 100% { opacity: .65; transform: translateY(6px) scale(.92); }
+  50% { opacity: 1; transform: translateY(-8px) scale(1.12); }
+}
+
+@keyframes landscape-ripple {
+  0%, 100% { opacity: .2; transform: scale(.78); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes moon-drift {
+  0%, 100% { transform: translateY(4px) rotate(-25deg); }
+  50% { transform: translate(-7px, -12px) rotate(-10deg); }
+}
+
+@keyframes starlight {
+  0%, 100% { opacity: .2; transform: scale(.75); }
+  50% { opacity: 1; transform: scale(1.7); }
+}
+
+@keyframes leaf-drift {
+  0%, 100% { transform: translate(-7px, 5px) rotate(-32deg); }
+  50% { transform: translate(10px, -12px) rotate(-14deg); }
+}
+
+@keyframes water-spread {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(.75);
+    opacity: .2;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.16);
+    opacity: 1;
+  }
+}
+.presence-leaf {
+  position: absolute;
+  top: 35%;
+  left: 40%;
+  width: 24%;
+  height: 27%;
+  border-radius: 90% 0 90% 0;
+  background: linear-gradient(145deg, #7d9664, #385c43);
+  transform: rotate(-24deg);
+  box-shadow: -9px 16px 14px #345d4430;
+}
+.presence-leaf span {
+  position: absolute;
+  width: 110%;
+  height: 1px;
+  top: 53%;
+  left: -8%;
+  background: #d7ddab99;
+  transform: rotate(-32deg);
+}
+.presence-reflection {
+  position: absolute;
+  width: 14%;
+  height: 1px;
+  top: 84%;
+  left: 21%;
+  background: #f7f5ed99;
+  box-shadow: 18px 7px 0 #f7f5ed66;
+}
+.artwork-day { background: linear-gradient(110deg, #e8c99e 0%, #c7c9b6 42%, #637b7b 65%, #294653 100%); }
+.day-dawn {
+  position: absolute;
+  inset: 20% 45% 0 -25%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #f8e9ba88, transparent 70%);
+}
+.day-sun {
+  position: absolute;
+  top: 42%;
+  left: 18%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f7e9be;
+  box-shadow: 0 0 40px #f8e9ba66;
+}
+.day-moon {
+  position: absolute;
+  top: 17%;
+  right: 18%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: -10px 5px 0 0 #eee9cd;
+  transform: rotate(-20deg);
+}
+.day-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #f4edce; }
+.star-one { top: 17%; right: 38%; }
+.star-two { top: 39%; right: 10%; width: 2px; height: 2px; }
+.star-three { top: 43%; right: 31%; width: 2px; height: 2px; }
+.day-horizon { position: absolute; width: 130%; height: 65%; border-radius: 50%; }
+.horizon-far { top: 62%; left: -24%; background: #738a73; transform: rotate(9deg); }
+.horizon-near { top: 73%; left: -2%; background: #314f42; transform: rotate(-13deg); }
+.day-path {
+  position: absolute;
+  top: 72%;
+  left: 31%;
+  width: 28%;
+  height: 70%;
+  border: 9px solid #c6c7a6;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0 100% 0 0;
+  transform: rotate(-22deg);
+  opacity: .7;
+}
+
+.home-articles > .article-card + .article-card {
+  border-top: 1px solid #d5d8cb;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-note {
+  max-width: 430px;
+}
+
 .header-controls {
   display: flex;
   align-items: center;

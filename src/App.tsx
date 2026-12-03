@@ -5,7 +5,36 @@ import { pageHref, resolvePage } from './routes';
 
 type Localized = { language: Language };
 
-function Artwork({ language, small = false }: Localized & { small?: boolean }) {
+function Artwork({ language, small = false, theme }: Localized & { small?: boolean; theme?: string }) {
+  if (theme === 'presence') {
+    return (
+      <div className="artwork small artwork-presence" aria-hidden="true">
+        <div className="presence-glow" />
+        <div className="water-ring water-ring-outer" />
+        <div className="water-ring water-ring-middle" />
+        <div className="water-ring water-ring-inner" />
+        <div className="presence-leaf"><span /></div>
+        <div className="presence-reflection" />
+      </div>
+    );
+  }
+
+  if (theme === 'day-boundaries') {
+    return (
+      <div className="artwork small artwork-day" aria-hidden="true">
+        <div className="day-dawn" />
+        <div className="day-sun" />
+        <div className="day-moon" />
+        <div className="day-star star-one" />
+        <div className="day-star star-two" />
+        <div className="day-star star-three" />
+        <div className="day-horizon horizon-far" />
+        <div className="day-horizon horizon-near" />
+        <div className="day-path" />
+      </div>
+    );
+  }
+
   return (
     <div className={`artwork ${small ? 'small' : ''}`} aria-hidden="true">
       <div className="sun" />
@@ -25,9 +54,9 @@ function ArticleCard({ article, language }: Localized & { article: Article }) {
 
   return (
     <a className="article-card" href={pageHref(language, 'reading', article)}>
-      <Artwork language={language} small />
+      <Artwork language={language} small theme={article.id} />
       <div className="card-copy">
-        <p className="eyebrow">{content.category}</p>
+        <p className="eyebrow">{t.article} {String(article.number).padStart(2, '0')} · {content.category}</p>
         <h3>{content.title}</h3>
         <p>{content.description}</p>
         <span className="meta">
@@ -44,15 +73,15 @@ function Home({ language }: Localized) {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-entrance">
         <div className="hero-copy">
           <p className="eyebrow">{t.eyebrow}</p>
           <h1>
-            {t.heroTitle}<br />
+            <span className="hero-title-line">{t.heroTitle}</span>
             <em>{t.heroEmphasis}</em>
           </h1>
           <p className="intro">{t.description}</p>
-          <a className="button" href={pageHref(language, 'articles')}>
+          <a className="button" href={pageHref(language, 'reading', articles[0])}>
             {t.explore}
           </a>
           <p className="hero-note">{t.heroNote}</p>
@@ -62,12 +91,19 @@ function Home({ language }: Localized) {
 
       <section className="featured">
         <div className="section-heading">
-          <h2>{t.featured}</h2>
+          <div>
+            <h2>{t.featured}</h2>
+            <p className="section-intro">{t.featuredIntro}</p>
+          </div>
           <a className="text-link" href={pageHref(language, 'articles')}>
             {t.allArticles}
           </a>
         </div>
-        <ArticleCard article={articles[0]} language={language} />
+        <div className="home-articles">
+          {articles.map(article => (
+            <ArticleCard article={article} language={language} key={article.id} />
+          ))}
+        </div>
       </section>
 
       <section className="manifesto">
@@ -111,7 +147,7 @@ function Reading({ article, language }: Localized & { article: Article }) {
         {t.allReflections}
       </a>
       <header className="reading-header">
-        <p className="eyebrow">{content.category}</p>
+        <p className="eyebrow">{t.article} {String(article.number).padStart(2, '0')} · {content.category}</p>
         <h1>{content.title}</h1>
         <p className="meta">
           {t.by} {article.author} <span>·</span> {readingTime(content.markdown)} {t.minutes}

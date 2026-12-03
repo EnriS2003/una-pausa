@@ -10,6 +10,7 @@ export interface ArticleTranslation {
 
 export interface Article {
   id: string;
+  number: number;
   author: string;
   translations: Record<Language, ArticleTranslation>;
 }
@@ -24,6 +25,7 @@ const files = import.meta.glob<string>('./**/*.md', {
 export const articles: Article[] = [
   {
     id: 'presence',
+    number: 1,
     author: 'Enri',
     translations: {
       it: {
@@ -44,6 +46,7 @@ export const articles: Article[] = [
   },
   {
     id: 'day-boundaries',
+    number: 2,
     author: 'Enri',
     translations: {
       it: {
