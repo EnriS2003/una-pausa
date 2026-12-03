@@ -65,6 +65,27 @@ export const articles: Article[] = [
       },
     },
   },
+  {
+    id: 'love',
+    number: 3,
+    author: 'Enri',
+    translations: {
+      it: {
+        slug: 'cercare-amore-restare-aperti-al-mondo',
+        title: 'Cercare l’amore, restare aperti al mondo',
+        description: 'Il desiderio di incontrare qualcuno e le forme di vicinanza che possiamo coltivare già oggi.',
+        category: 'Relazioni e vita quotidiana',
+        markdown: files['./Cercare_amore_senza_smettere_di_vivere.md'],
+      },
+      en: {
+        slug: 'seeking-love-staying-open-to-the-world',
+        title: 'Seeking love, staying open to the world',
+        description: 'The wish to meet someone and the forms of connection we can cultivate today.',
+        category: 'Relationships and everyday life',
+        markdown: files['./en/Seeking_love_staying_open_to_the_world.md'],
+      },
+    },
+  },
 ];
 
 export function readingTime(markdown: string): number {

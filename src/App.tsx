@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { articles, readingTime, type Article, type Language } from './content/articles';
 import { copy } from './copy';
@@ -5,7 +6,53 @@ import { pageHref, resolvePage } from './routes';
 
 type Localized = { language: Language };
 
+function ThemeToggle({ language }: Localized) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      let saved: string | null = null;
+      try { saved = localStorage.getItem('una-pausa-theme'); } catch { /* Storage may be disabled. */ }
+      const next = saved === 'dark' || (saved !== 'light' && preference.matches);
+      document.documentElement.dataset.theme = next ? 'dark' : 'light';
+      setDark(next);
+    };
+    sync();
+    preference.addEventListener('change', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      preference.removeEventListener('change', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+  const label = language === 'it'
+    ? (dark ? 'Passa al tema chiaro' : 'Passa al tema scuro')
+    : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+  return (
+    <button className="theme-toggle" type="button" aria-label={label} title={label} onClick={() => {
+      const next = !dark;
+      document.documentElement.dataset.theme = next ? 'dark' : 'light';
+      try { localStorage.setItem('una-pausa-theme', next ? 'dark' : 'light'); } catch { /* Keep the choice for this page. */ }
+      setDark(next);
+    }}>
+      <svg className="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" /></svg>
+      <svg className="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+    </button>
+  );
+}
+
 function Artwork({ language, small = false, theme }: Localized & { small?: boolean; theme?: string }) {
+  if (theme === 'love') {
+    return (
+      <div className="artwork small artwork-love" aria-hidden="true">
+        <div className="love-orbit orbit-one" />
+        <div className="love-orbit orbit-two" />
+        <div className="love-heart"><span /><span /></div>
+        <div className="love-ground" />
+      </div>
+    );
+  }
+
   if (theme === 'presence') {
     return (
       <div className="artwork small artwork-presence" aria-hidden="true">
@@ -140,8 +187,69 @@ function ArticleList({ language }: Localized) {
 function Reading({ article, language }: Localized & { article: Article }) {
   const t = copy[language];
   const content = article.translations[language];
+  const sections = [...content.markdown.matchAll(/^##\s+(.+)$/gm)].map((match, index) => ({
+    title: match[1],
+    id: `section-${index + 1}`,
+    line: content.markdown.slice(0, match.index).split('\n').length,
+  }));
+  const [active, setActive] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const header = document.querySelector('.site-header');
+      const headerHeight = header?.getBoundingClientRect().height ?? 100;
+      document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+      const tocHeight = window.innerWidth <= 1100
+        ? (document.querySelector('.toc-toggle')?.getBoundingClientRect().height ?? 40) + 16 : 0;
+      const threshold = headerHeight + tocHeight + 32;
+      let current = '';
+      for (const section of sections) {
+        if ((document.getElementById(section.id)?.getBoundingClientRect().top ?? Infinity) <= threshold) {
+          current = section.id;
+        }
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sections.at(-1)?.id ?? current;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    const header = document.querySelector('.site-header');
+    if (header) observer.observe(header);
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      document.documentElement.style.removeProperty('--header-height');
+    };
+  }, [content.markdown]);
+  const indexLabel = language === 'it' ? 'In questo articolo' : 'In this article';
 
   return (
+    <div className="reading-layout">
+      <nav className={`article-toc${expanded ? ' is-expanded' : ''}`} aria-label={indexLabel}>
+        <p className="toc-label">{indexLabel}</p>
+        <button className="toc-toggle" type="button" aria-expanded={expanded} aria-controls="article-sections" onClick={() => setExpanded(!expanded)}>
+          <span>{sections.find(section => section.id === active)?.title ?? indexLabel}</span>
+          <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+        </button>
+        <ol id="article-sections">
+          {sections.map(section => (
+            <li key={section.id}>
+              <a href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined} onClick={() => setExpanded(false)}>{section.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     <article className="reading">
       <a className="text-link back" href={pageHref(language, 'articles')}>
         {t.allReflections}
@@ -157,6 +265,12 @@ function Reading({ article, language }: Localized & { article: Article }) {
         <ReactMarkdown
           components={{
             h1: ({ children }) => <h2 className="original-title">{children}</h2>,
+            h2: ({ children, node }) => <h2 id={sections.find(section => section.line === node?.position?.start.line)?.id}>{children}</h2>,
+            strong: ({ children }) => (
+              <strong className={article.id === 'presence' && String(children) === 'dentro e intorno a me?' ? 'presence-highlight' : undefined}>
+                {children}
+              </strong>
+            ),
           }}
         >
           {content.markdown}
@@ -168,6 +282,7 @@ function Reading({ article, language }: Localized & { article: Article }) {
         <a className="text-link" href={pageHref(language, 'articles')}>{t.back}</a>
       </div>
     </article>
+    </div>
   );
 }
 
@@ -225,6 +340,7 @@ export function App({ pathname }: { pathname: string }) {
               {t.project}
             </a>
           </nav>
+          <div className="appearance-controls">
           <nav className="language-switch" aria-label={t.language}>
             <a
               href={pageHref('it', view, article)}
@@ -246,6 +362,8 @@ export function App({ pathname }: { pathname: string }) {
               EN
             </a>
           </nav>
+          <ThemeToggle language={language} />
+          </div>
         </div>
       </header>
 

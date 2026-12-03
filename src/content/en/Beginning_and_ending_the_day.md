@@ -12,7 +12,7 @@ Sleep research offers some starting points. The suggestions for everyday attenti
 
 Our bodies are constantly receiving signals from the environment. Among them, light helps regulate the biological clock that coordinates our sleep–wake rhythms. An expert consensus published in *PLOS Biology* in 2022 recommends bright environments during the day, less light in the hours before sleep, and darkness during rest for healthy adults with regular daytime schedules. The overall alternation between day and night therefore matters. [Brown and colleagues, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548/)
 
-We can begin with a simple change: dim the lights as bedtime approaches and choose a quiet activity. The National Heart, Lung, and Blood Institute also suggests setting aside the hour before sleep for quieter time. [NHLBI — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
+We can begin with a simple change: dim the lights as bedtime approaches and choose a quiet activity. The *National Heart, Lung, and Blood Institute* also suggests setting aside the hour before sleep for quieter time. [*NHLBI* — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
 
 Reading a few pages, preparing what we will need tomorrow, bringing a conversation to a close: ordinary actions that give shape to the end of the day.
 
@@ -30,7 +30,7 @@ We can ask ourselves, more simply: is what I am doing helping me move towards re
 
 ## Meeting the day in the morning
 
-Natural morning light is another useful signal for our sleep–wake rhythm, as the National Institute of Environmental Health Sciences notes. When possible, finding an opportunity to spend time outdoors in the first part of the day is a practical starting point. [NIEHS — Sleep health and our environment](https://www.niehs.nih.gov/news/factor/2025/1/feature/4-feature-sleep-health-and-our-environment)
+Natural morning light is another useful signal for our sleep–wake rhythm, as the *National Institute of Environmental Health Sciences* notes. When possible, finding an opportunity to spend time outdoors in the first part of the day is a practical starting point. [*NIEHS* — Sleep health and our environment](https://www.niehs.nih.gov/news/factor/2025/1/feature/4-feature-sleep-health-and-our-environment)
 
 Alongside this, we can choose a small act of presence: feel the water as we wash our face, observe what we see from the window, savour the first sips at breakfast.
 
@@ -42,8 +42,8 @@ The question can remain modest: how am I, before I begin responding to everythin
 
 A child waking up, a work shift, a worry, or a noisy home can make any habit difficult. Rest also depends on the conditions in which we live.
 
-We can choose one sustainable change and see how it feels. While trying to preserve enough time for sleep and reasonably regular hours, two central recommendations from the NHLBI. [NHLBI — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
+We can choose one sustainable change and see how it feels. While trying to preserve enough time for sleep and reasonably regular hours, two central recommendations from the *NHLBI*. [*NHLBI* — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
 
-For chronic insomnia, these habits alone are not sufficient treatment: the American Academy of Sleep Medicine guidelines recommend specific interventions, including cognitive behavioural therapy for insomnia. If difficulties persist or interfere with daily life, it is appropriate to speak with a professional. [AASM — Patient guide](https://aasm.org/wp-content/uploads/2021/08/Behavioral-and-Psychological-Treatments-for-Insomnia-Patient-Guide.pdf)
+For chronic insomnia, these habits alone are not sufficient treatment: the *American Academy of Sleep Medicine* guidelines recommend specific interventions, including cognitive behavioural therapy for insomnia. If difficulties persist or interfere with daily life, it is appropriate to speak with a professional. [*AASM* — Patient guide](https://aasm.org/wp-content/uploads/2021/08/Behavioral-and-Psychological-Treatments-for-Insomnia-Patient-Guide.pdf)
 
 Perhaps we can begin here: choosing how to say goodbye to the day that is ending and how to meet the one that is beginning. With a small gesture that truly fits into our lives.

@@ -12,7 +12,7 @@ La ricerca sul sonno offre alcuni punti di partenza. Le proposte di attenzione q
 
 Il corpo riceve continuamente segnali dall’ambiente. Tra questi, la luce contribuisce a regolare l’orologio biologico che coordina i ritmi di sonno e veglia. Un consenso di esperti pubblicato su *PLOS Biology* nel 2022 raccomanda, per gli adulti sani con orari diurni regolari, ambienti luminosi durante il giorno, meno luce nelle ore precedenti il sonno e buio durante il riposo. Conta quindi l’alternanza complessiva tra giorno e notte. [Brown e colleghi, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548/)
 
-Possiamo partire da un cambiamento semplice: abbassare le luci quando si avvicina il momento di dormire e scegliere un’attività tranquilla. Anche il National Heart, Lung, and Blood Institute suggerisce di riservare l’ora precedente al sonno a un tempo più quieto. [NHLBI — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
+Possiamo partire da un cambiamento semplice: abbassare le luci quando si avvicina il momento di dormire e scegliere un’attività tranquilla. Anche il *National Heart, Lung, and Blood Institute* suggerisce di riservare l’ora precedente al sonno a un tempo più quieto. [*NHLBI* — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
 
 Leggere qualche pagina, preparare ciò che servirà domani, concludere una conversazione: gesti ordinari con cui dare una forma alla fine della giornata.
 
@@ -30,7 +30,7 @@ Possiamo chiederci, più semplicemente: ciò che sto facendo mi accompagna verso
 
 ## Al mattino, incontrare la giornata
 
-La luce naturale del mattino è un altro segnale utile per il ritmo sonno-veglia, come ricorda il National Institute of Environmental Health Sciences. Quando possibile, cercare un’occasione per stare all’aperto nella prima parte della giornata è un punto di partenza concreto. [NIEHS — Sleep health and our environment](https://www.niehs.nih.gov/news/factor/2025/1/feature/4-feature-sleep-health-and-our-environment)
+La luce naturale del mattino è un altro segnale utile per il ritmo sonno-veglia, come ricorda il *National Institute of Environmental Health Sciences*. Quando possibile, cercare un’occasione per stare all’aperto nella prima parte della giornata è un punto di partenza concreto. [*NIEHS* — Sleep health and our environment](https://www.niehs.nih.gov/news/factor/2025/1/feature/4-feature-sleep-health-and-our-environment)
 
 Accanto a questo, possiamo scegliere un piccolo gesto di presenza: sentire l’acqua mentre ci laviamo il viso, osservare ciò che vediamo dalla finestra, assaporare i primi sorsi della colazione.
 
@@ -42,8 +42,8 @@ La domanda può restare modesta: come sto, prima di cominciare a rispondere a tu
 
 Un bambino che si sveglia, un turno di lavoro, una preoccupazione o una casa rumorosa possono rendere difficile qualsiasi abitudine. Il riposo dipende anche dalle condizioni in cui viviamo.
 
-Possiamo scegliere un solo cambiamento sostenibile e osservare come ci troviamo. Cercando di conservare tempo sufficiente per dormire e orari ragionevolmente regolari, due indicazioni centrali del NHLBI. [NHLBI — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
+Possiamo scegliere un solo cambiamento sostenibile e osservare come ci troviamo. Cercando di conservare tempo sufficiente per dormire e orari ragionevolmente regolari, due indicazioni centrali del *NHLBI*. [*NHLBI* — Healthy Sleep Habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits)
 
-Per l’insonnia cronica, queste abitudini da sole non sono un trattamento sufficiente: le linee guida dell’American Academy of Sleep Medicine raccomandano interventi specifici, tra cui la terapia cognitivo-comportamentale per l’insonnia. Se le difficoltà persistono o compromettono le giornate, è opportuno parlarne con un professionista. [AASM — Guida per i pazienti](https://aasm.org/wp-content/uploads/2021/08/Behavioral-and-Psychological-Treatments-for-Insomnia-Patient-Guide.pdf)
+Per l’insonnia cronica, queste abitudini da sole non sono un trattamento sufficiente: le linee guida dell’*American Academy of Sleep Medicine* raccomandano interventi specifici, tra cui la terapia cognitivo-comportamentale per l’insonnia. Se le difficoltà persistono o compromettono le giornate, è opportuno parlarne con un professionista. [*AASM* — Guida per i pazienti](https://aasm.org/wp-content/uploads/2021/08/Behavioral-and-Psychological-Treatments-for-Insomnia-Patient-Guide.pdf)
 
 Forse possiamo partire da qui: scegliere come salutare la giornata che finisce e come incontrare quella che comincia. Con un gesto piccolo, che trovi davvero posto nella nostra vita.
